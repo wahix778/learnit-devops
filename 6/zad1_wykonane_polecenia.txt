@@ -1,0 +1,148 @@
+awe@ubuntu-server:~$ dig example.com A
+
+; <<>> DiG 9.18.39-0ubuntu0.24.04.9-Ubuntu <<>> example.com A
+;; global options: +cmd
+;; Got answer:
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 35317
+;; flags: qr rd ra; QUERY: 1, ANSWER: 2, AUTHORITY: 0, ADDITIONAL: 1
+
+;; OPT PSEUDOSECTION:
+; EDNS: version: 0, flags:; udp: 65494
+;; QUESTION SECTION:
+;example.com.                   IN      A
+
+;; ANSWER SECTION:
+example.com.            272     IN      A       172.66.147.243
+example.com.            272     IN      A       104.20.23.154
+
+;; Query time: 31 msec
+;; SERVER: 127.0.0.53#53(127.0.0.53) (UDP)
+;; WHEN: Fri Dec 25 19:51:04 UTC 2026
+;; MSG SIZE  rcvd: 72
+
+awe@ubuntu-server:~$ ^C
+awe@ubuntu-server:~$ resolvectl status
+Global
+         Protocols: -LLMNR -mDNS -DNSOverTLS DNSSEC=no/unsupported
+  resolv.conf mode: stub
+
+Link 2 (enp0s3)
+    Current Scopes: DNS
+         Protocols: +DefaultRoute -LLMNR -mDNS -DNSOverTLS DNSSEC=no/unsupported
+Current DNS Server: 192.168.1.1
+       DNS Servers: 192.168.1.1 fd17:625c:f037:2::3
+        DNS Domain: lan
+awe@ubuntu-server:~$ ^C
+awe@ubuntu-server:~$ dig +trace example.com
+
+; <<>> DiG 9.18.39-0ubuntu0.24.04.9-Ubuntu <<>> +trace example.com
+;; global options: +cmd
+.                       6602    IN      NS      d.root-servers.net.
+.                       6602    IN      NS      h.root-servers.net.
+.                       6602    IN      NS      e.root-servers.net.
+.                       6602    IN      NS      b.root-servers.net.
+.                       6602    IN      NS      m.root-servers.net.
+.                       6602    IN      NS      f.root-servers.net.
+.                       6602    IN      NS      c.root-servers.net.
+.                       6602    IN      NS      g.root-servers.net.
+.                       6602    IN      NS      k.root-servers.net.
+.                       6602    IN      NS      l.root-servers.net.
+.                       6602    IN      NS      j.root-servers.net.
+.                       6602    IN      NS      i.root-servers.net.
+.                       6602    IN      NS      a.root-servers.net.
+;; Received 811 bytes from 127.0.0.53#53(127.0.0.53) in 1 ms
+
+;; communications error to 2001:7fd::1#53: timed out
+;; communications error to 2001:7fd::1#53: timed out
+;; communications error to 2001:7fd::1#53: timed out
+com.                    172800  IN      NS      l.gtld-servers.net.
+com.                    172800  IN      NS      k.gtld-servers.net.
+com.                    172800  IN      NS      a.gtld-servers.net.
+com.                    172800  IN      NS      g.gtld-servers.net.
+com.                    172800  IN      NS      b.gtld-servers.net.
+com.                    172800  IN      NS      d.gtld-servers.net.
+com.                    172800  IN      NS      f.gtld-servers.net.
+com.                    172800  IN      NS      e.gtld-servers.net.
+com.                    172800  IN      NS      c.gtld-servers.net.
+com.                    172800  IN      NS      h.gtld-servers.net.
+com.                    172800  IN      NS      j.gtld-servers.net.
+com.                    172800  IN      NS      m.gtld-servers.net.
+com.                    172800  IN      NS      i.gtld-servers.net.
+com.                    86400   IN      DS      19718 13 2 8ACBB0CD28F41250A80A491389424D341522D946B0DA0C0291F2D3D7 71D7805A
+com.                    86400   IN      RRSIG   DS 8 1 86400 20270107170000 20261225160000 8763 . bvtHHcO39jLYfHcTE/r7EhcGG2PZSBfiE5fqw2Vl2yP1agi8ZIBiwxse MmlBKOgoqw1jwdzhifYU6gGq+FfbOBObIFphGHGVFje+QfY/1VZhe0iK Zt+9E8bq5oHg0tK3yUePpDxOXMgLjkSx1IBKVgM6oB3fmzXtfWmzMiA1 ix8gn0EQ7FgJ73aRFw4kLiW7YkqUQViLS0CoiNfsh7SJoGxeXehjePF4 AXRuCh8cn3zET3eRznlrDiknJ4RPAPF7/B6qyQ88/CYf7X2s0cvumIFr VjEhuttX2QLTneGVQTVKdJ8YkHMcf6uYi0Ua/zWYsDEgU0U2spjreZB0 M7K7Tw==
+;; Received 1199 bytes from 192.36.148.17#53(i.root-servers.net) in 62 ms
+
+;; communications error to 2001:503:eea3::30#53: timed out
+example.com.            172800  IN      NS      hera.ns.cloudflare.com.
+example.com.            172800  IN      NS      elliott.ns.cloudflare.com.
+example.com.            86400   IN      DS      2371 13 2 C988EC423E3880EB8DD8A46FE06CA230EE23F35B578D64E78B29C3E1 C83D245A
+example.com.            86400   IN      RRSIG   DS 13 2 86400 20261231013434 20261224002434 65344 com. Hd/dttFHnZmnT0OrlVV1SUa1+NwHYpHbIFQ2UdKLzZp5slMzPFoxqmub FwqRn9y2C/cKL6vFIXw8Ii6toBv/Kg==
+;; Received 506 bytes from 192.33.14.30#53(b.gtld-servers.net) in 53 ms
+
+example.com.            300     IN      A       172.66.147.243
+example.com.            300     IN      A       104.20.23.154
+example.com.            300     IN      RRSIG   A 13 2 300 20261226205417 20261224185417 34505 example.com. 4JowkCf+55C7UY5PQkgR1fR1JFS6kVIrW7Mx/Xx5wLfXfXmvOYAYIxRr PNjoRuelorD2DNAA6cCPRENWk/c2QA==
+;; Received 179 bytes from 172.64.35.228#53(elliott.ns.cloudflare.com) in 31 ms
+
+awe@ubuntu-server:~$ ^C
+awe@ubuntu-server:~$ dig example.com MX
+
+; <<>> DiG 9.18.39-0ubuntu0.24.04.9-Ubuntu <<>> example.com MX
+;; global options: +cmd
+;; Got answer:
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 63108
+;; flags: qr rd ra; QUERY: 1, ANSWER: 1, AUTHORITY: 0, ADDITIONAL: 1
+
+;; OPT PSEUDOSECTION:
+; EDNS: version: 0, flags:; udp: 65494
+;; QUESTION SECTION:
+;example.com.                   IN      MX
+
+;; ANSWER SECTION:
+example.com.            300     IN      MX      0 .
+
+;; Query time: 39 msec
+;; SERVER: 127.0.0.53#53(127.0.0.53) (UDP)
+;; WHEN: Fri Dec 25 19:56:25 UTC 2026
+;; MSG SIZE  rcvd: 55
+
+awe@ubuntu-server:~$ ^C
+awe@ubuntu-server:~$ nc -vz -w 5 example.com 80
+nc -vz -w 5 example.com 443^C
+awe@ubuntu-server:~$ nc -vz -w 5 example.com 80
+nc: getaddrinfo for host "example.com" port 80: Temporary failure in name resolution
+awe@ubuntu-server:~$ nc -vz -w 5 example.com 443
+Connection to example.com (104.20.23.154) 443 port [tcp/https] succeeded!
+awe@ubuntu-server:~$ ^C
+awe@ubuntu-server:~$ nc -vz -w 5 example.com 80
+Connection to example.com (104.20.23.154) 80 port [tcp/http] succeeded!
+awe@ubuntu-server:~$ ^C
+awe@ubuntu-server:~$ curl -I http://example.com
+HTTP/1.1 200 OK
+Date: Fri, 25 Dec 2026 20:00:02 GMT
+Content-Type: text/html; charset=utf-8
+Connection: keep-alive
+Server: cloudflare
+Last-Modified: Thu, 24 Dec 2026 19:13:32 GMT
+Allow: GET, HEAD
+Accept-Ranges: bytes
+Age: 6
+cf-cache-status: HIT
+CF-RAY: a6fa6dfffcabccd2-WAW
+alt-svc: h3=":443"; ma=86400
+
+awe@ubuntu-server:~$ curl -I https://example.com
+HTTP/2 200
+date: Fri, 25 Dec 2026 20:00:09 GMT
+content-type: text/html; charset=utf-8
+age: 10
+server: cloudflare
+last-modified: Thu, 24 Dec 2026 19:13:32 GMT
+allow: GET, HEAD
+accept-ranges: bytes
+cf-cache-status: HIT
+cf-ray: a6fa6e283a82de10-WAW
+alt-svc: h3=":443"; ma=86400
+
+awe@ubuntu-server:~$ ^C
+awe@ubuntu-server:~$
